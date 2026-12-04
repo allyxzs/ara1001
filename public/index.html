@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="ARA 1001 Constellation — comunicação complexa, organizada em um só lugar.">
+  <title>ARA 1001 Constellation — Hub de comunicação</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inbox" aria-label="ARA 1001 início"><img src="/assets/ara1001.webp" alt="ARA 1001"><span class="brand-caption">CONSTELLATION</span></a>
+      <button class="workspace"><span class="workspace-mark">A</span><span><b>Allyxzs Studio</b><small>Workspace principal</small></span><span class="chevron">⌄</span></button>
+      <div class="side-label">ESPAÇO DE TRABALHO</div>
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="inbox"><span class="nav-icon">▤</span> Caixa unificada <span class="nav-count" id="unread-count">4</span></button>
+        <button class="nav-item" data-view="priorities"><span class="nav-icon">✳</span> Prioridades <span class="nav-dot"></span></button>
+        <button class="nav-item" data-view="automations"><span class="nav-icon">⌘</span> Automações <span class="nav-mini">3</span></button>
+        <button class="nav-item" data-view="insights"><span class="nav-icon">◴</span> Insights</button>
+      </nav>
+      <div class="side-divider"></div>
+      <div class="section-heading"><span class="side-label">CANAIS</span><button class="icon-button tiny" title="Adicionar canal" aria-label="Adicionar canal" id="add-channel">＋</button></div>
+      <div class="channel-list" id="channel-list"></div>
+      <div class="side-bottom">
+        <div class="usage-card"><div class="usage-head"><span>Atividade do mês</span><span class="usage-value">68%</span></div><div class="progress-track"><span></span></div><small>1.284 de 1.900 interações</small></div>
+        <button class="profile"><span class="avatar avatar-profile">A</span><span><b>Allyson Silva</b><small>Plano Pro</small></span><span class="chevron">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><b id="page-title">Caixa unificada</b></div>
+        <div class="top-actions"><span class="live-status"><i></i> Modo demonstração · canais não conectados</span><button class="icon-button" id="help-button" aria-label="Ajuda" title="Ajuda">?</button><button class="icon-button notification" id="notifications" aria-label="Notificações">♧<i></i></button><span class="avatar avatar-profile small-avatar">A</span></div>
+      </header>
+
+      <section class="content" id="inbox-view">
+        <div class="page-intro"><div><div class="eyebrow"><span class="sparkle">✦</span> SEU CENTRO DE COMANDO</div><h1>Bom dia, Allyson <span class="wave">✦</span></h1><p>As conversas importantes, no mesmo ritmo que você.</p></div><button class="button button-primary" id="new-message"><span>＋</span> Nova mensagem</button></div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-top"><span>Conversas abertas</span><span class="metric-symbol lavender">▤</span></div><strong>28</strong><div class="metric-foot"><span class="trend-up">↗ 12%</span> <span>vs. semana passada</span></div><div class="sparkline spark-a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Aguardando resposta</span><span class="metric-symbol amber">◷</span></div><strong>06</strong><div class="metric-foot"><span class="soft-text">2 precisam de atenção</span></div><div class="sparkline spark-b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Tempo médio de resposta</span><span class="metric-symbol mint">ϟ</span></div><strong>12<span class="metric-unit">min</span></strong><div class="metric-foot"><span class="trend-up">↓ 18%</span> <span>mais rápido este mês</span></div><div class="sparkline spark-c"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card satisfaction"><div class="metric-top"><span>Sentimento geral</span><span class="metric-symbol pink">♡</span></div><strong>Positivo</strong><div class="sentiment-row"><span class="sentiment-pill">↗ 84%</span><div class="sentiment-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></article>
+        </div>
+
+        <section class="inbox-panel">
+          <div class="inbox-toolbar"><div class="inbox-tabs"><button class="tab active" data-filter="all">Todas <span>28</span></button><button class="tab" data-filter="unread">Não lidas <span>4</span></button><button class="tab" data-filter="assigned">Atribuídas <span>9</span></button></div><div class="toolbar-actions"><label class="search-box"><span>⌕</span><input id="search" placeholder="Buscar conversas..." aria-label="Buscar conversas"><kbd>⌘ K</kbd></label><button class="icon-button filter-button" id="filter-button" aria-label="Filtros">☷</button></div></div>
+          <div class="inbox-body"><div class="conversation-list" id="conversation-list" role="list"></div><section class="conversation" id="conversation" aria-label="Conversa selecionada"></section></div>
+        </section>
+        <footer class="app-footer"><span>ARA 1001 <span class="footer-dot">·</span> Comunicação em harmonia</span><span>Dados locais de demonstração <i class="sync-dot"></i></span></footer>
+      </section>
+
+      <section class="alternate-view hidden" id="alternate-view"></section>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <dialog id="composer-dialog" class="modal"><form method="dialog" class="modal-card" id="composer-form"><div class="modal-head"><div><div class="eyebrow">CONSTELLATION COMPOSER</div><h2>Iniciar conversa</h2></div><button class="icon-button" value="cancel" aria-label="Fechar">×</button></div><label>Destinatário<input name="recipient" placeholder="Nome, @usuário ou e-mail" required></label><label>Canais<select name="channels" multiple><option>WhatsApp</option><option>Telegram</option><option>Instagram</option><option>Slack</option><option>E-mail</option></select><small>Segure Ctrl ou ⌘ para escolher mais de um canal.</small></label><label>Mensagem<textarea name="message" placeholder="Escreva uma mensagem para vários canais…" required></textarea></label><div class="composer-foot"><span>✦ Tom e formatação adaptados por canal</span><button class="button button-primary" type="submit">Continuar <span>→</span></button></div></form></dialog>
+  <dialog id="workflow-dialog" class="modal"><form method="dialog" class="modal-card" id="workflow-form"><div class="modal-head"><div><div class="eyebrow">AUTOMAÇÃO MULTICANAL</div><h2>Novo fluxo de trabalho</h2></div><button class="icon-button" value="cancel" aria-label="Fechar">×</button></div><label>Nome do fluxo<input name="name" placeholder="Ex.: Boas-vindas VIP" required></label><label>Quando acontecer<select name="trigger"><option>Nova mensagem recebida</option><option>Cliente sem resposta por 24h</option><option>Mensagem contém palavra-chave</option><option>Contato segue um canal</option></select></label><label>Em quais canais<select name="channels" multiple><option>WhatsApp</option><option>Telegram</option><option>Instagram</option><option>Slack</option><option>E-mail</option></select></label><div class="composer-foot"><span>Você poderá revisar cada etapa depois.</span><button class="button button-primary" type="submit">Criar automação <span>→</span></button></div></form></dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
